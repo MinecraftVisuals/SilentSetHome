@@ -3,6 +3,7 @@ package com.example.silentsethome;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
+import net.minecraft.text.Text;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -36,15 +37,13 @@ public class SilentSethome implements ClientModInitializer {
             suppressUntil = System.currentTimeMillis() + WINDOW_MS;
         });
 
-        // Fires for every incoming server message. Return false to hide it.
-        ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
-            if (System.currentTimeMillis() > suppressUntil) return true;
+        // Chat messages
+        ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> !shouldHide(message));
+    }
 
-            if (HOME_SET_MSG.matcher(message.getString()).find()) {
-                suppressUntil = 0;
-                return false;
-            }
-            return true;
-        });
+    // Also used for action bar messages
+    public static boolean shouldHide(Text message) {
+        return System.currentTimeMillis() <= suppressUntil
+                && HOME_SET_MSG.matcher(message.getString()).find();
     }
 }
