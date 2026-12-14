@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "silent-sethome",
+  "version": "${version}",
+  "name": "Silent Sethome",
+  "description": "Hides the Home set message after /sethome (1-90).",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.silentsethome.SilentSethome"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
