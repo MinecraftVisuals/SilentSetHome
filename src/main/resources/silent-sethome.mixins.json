@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.silentsethome.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ActionBarMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
