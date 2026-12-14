@@ -11,8 +11,9 @@ A client-side Fabric mod for Minecraft 1.21.11 that hides the server's "Home set
 - Client-only, nothing is needed on the server
 - If your server words the message differently, open an issue with the exact text
 
-## Building
-Push to GitHub and download the jar from the Actions tab, or run `gradle build`.
+## Where To Download?
+https://modrinth.com/mod/silent-sethome
+
 
 ## License
 MIT
